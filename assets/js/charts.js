@@ -37,11 +37,26 @@
   };
   Chart.register(barLabels);
 
-  /* Break a long name over two lines so that it fits beside its bar. */
+  /* Break a long name over multiple lines so that it fits beside its bar. */
   function wrap(text, width = 20) {
     if (text.length <= width) return text;
-    const cut = text.lastIndexOf(" ", width);
-    return cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : text;
+    const lines = [];
+    let current = "";
+    for (const word of text.split(" ")) {
+      if (!current) current = word;
+      else if (current.length + 1 + word.length <= width) current += ` ${word}`;
+      else {
+        lines.push(current);
+        current = word;
+      }
+    }
+    if (current) lines.push(current);
+    return lines.length === 1 ? lines[0] : lines;
+  }
+
+  function sidewaysWrapWidth(chartWidth) {
+    if (!chartWidth || chartWidth >= 420) return 20;
+    return chartWidth < 300 ? 11 : 13;
   }
 
   /*
@@ -58,9 +73,12 @@
     figure.querySelector(".empty").hidden = hasData;
     box.hidden = !hasData;
     figure.querySelector("details").hidden = !hasData;
-    if (options.sideways) box.style.height = `${Math.max(rows.length * 40 + 20, 110)}px`;
+    if (options.sideways) {
+      const perRow = box.clientWidth && box.clientWidth < 420 ? 44 : 40;
+      box.style.height = `${Math.max(rows.length * perRow + 20, 110)}px`;
+    }
 
-    const labels = rows.map((r) => (options.sideways ? wrap(r.label) : r.label.split(" ")));
+    const labels = rows.map((r) => (options.sideways ? r.label : r.label.split(" ")));
     const values = rows.map((r) => r.value);
     if (charts[id]) {
       charts[id].$rows = rows;
@@ -70,8 +88,21 @@
       charts[id].update();
     } else {
       const valueAxis = { beginAtZero: true, display: false, bounds: "data" };
-      const nameAxis = { grid: { display: false }, border: { color: colour("--line") },
-        ticks: { autoSkip: false, color: colour("--ink") } };
+      const nameAxis = {
+        grid: { display: false },
+        border: { color: colour("--line") },
+        ticks: options.sideways
+          ? {
+              autoSkip: false,
+              color: colour("--ink"),
+              font: (ctx) => ({ size: (ctx.chart.width || 500) < 420 ? 11 : 13 }),
+              callback(value) {
+                const raw = this.getLabelForValue(value);
+                return wrap(String(raw), sidewaysWrapWidth(this.chart.width));
+              },
+            }
+          : { autoSkip: false, color: colour("--ink") },
+      };
       charts[id] = new Chart(canvas, {
         type: "bar",
         data: { labels, datasets: [{ data: values, backgroundColor: colour(options.colour || "--bar"),
