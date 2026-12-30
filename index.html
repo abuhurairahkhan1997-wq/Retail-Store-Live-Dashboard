@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Store Inventory &amp; Sales Dashboard</title>
+<meta name="description" content="Interactive dashboard of sales, stock and suppliers for a fictional UK retail store, built from a MySQL project.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5d4a'/%3E%3Cpath d='M4 12V8m4 4V4m4 8V6' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Retail Store Inventory &amp; Sales Dashboard</h1>
+    <p>Shows a store manager what sells, where it sells, and which stock to check.</p>
+    <p class="sample"><strong>Fictional sample data.</strong> 50 sales from <span id="data-from"></span> to <span id="data-to"></span>. It does not update.</p>
+    <nav aria-label="Sections"><a href="#c-month">Months</a><a href="#c-category">Categories</a><a href="#c-product">Products</a><a href="#c-low">Low stock</a><a href="#c-supplier">Suppliers</a><a href="#c-city">Cities</a><a href="#stock-table">All products</a></nav>
+  </div>
+</header>
+
+<form class="filters" id="filters" aria-label="Filters">
+  <div class="wrap">
+    <label>From <input type="date" id="f-from"></label>
+    <label>To <input type="date" id="f-to"></label>
+    <label>Customer city <select id="f-city"><option value="">All cities</option></select></label>
+    <label>Category <select id="f-category"><option value="">All categories</option></select></label>
+    <label>Supplier <select id="f-supplier"><option value="">All suppliers</option></select></label>
+    <button type="button" id="reset">Reset filters</button>
+  </div>
+</form>
+
+<main class="wrap" id="results">
+  <p class="status" id="status" role="status"></p>
+
+  <section class="kpis" aria-label="Key figures">
+    <div class="kpi main"><h2>Total sales revenue</h2><p id="k-sales"></p></div>
+    <div class="kpi"><h2>Units sold</h2><p id="k-units"></p></div>
+    <div class="kpi"><h2>Transactions</h2><p id="k-count"></p></div>
+    <div class="kpi"><h2>Average transaction</h2><p id="k-average"></p></div>
+    <div class="kpi stock"><h2>Units in stock</h2><p id="k-stock"></p><small>Current stock. Changes with category and supplier only.</small></div>
+  </section>
+
+  <div class="grid">
+    <figure class="card wide" id="c-month">
+      <figcaption><h2>Sales by month</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Column chart of sales by month. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No sales match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <figure class="card" id="c-category">
+      <figcaption><h2>Sales by category</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Bar chart of sales by category. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No sales match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <figure class="card" id="c-stock">
+      <figcaption><h2>Stock by category</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Bar chart of units in stock by category. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No products match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <figure class="card" id="c-product">
+      <figcaption><h2>Top 10 products by sales</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Bar chart of the top ten products by sales. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No sales match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <figure class="card" id="c-low">
+      <figcaption><h2>Lowest stock: 10 products</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Bar chart of the ten products with the lowest stock. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No products match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <figure class="card" id="c-supplier">
+      <figcaption><h2>Top 10 suppliers by sales</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Bar chart of the top ten suppliers by sales. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No sales match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <figure class="card" id="c-city">
+      <figcaption><h2>Sales by customer city</h2><p class="note"></p></figcaption>
+      <div class="chart-box"><canvas role="img" aria-label="Bar chart of sales by customer city. The table below has the same figures."></canvas></div>
+      <p class="empty" hidden>No sales match these filters.</p>
+      <details><summary>Show as a table</summary><div class="scroll"><table></table></div></details>
+    </figure>
+
+    <section class="card wide" id="stock-table" aria-labelledby="t-title">
+      <h2 id="t-title">Stock against sales, by product</h2>
+      <p class="note" id="t-note"></p>
+      <label class="sort">Sort by
+        <select id="t-sort">
+          <option value="unsold">Most stock with no sales</option>
+          <option value="lowest">Lowest stock</option>
+          <option value="value">Highest sales</option>
+        </select>
+      </label>
+      <div class="scroll tall" tabindex="0" role="region" aria-labelledby="t-title"><table id="t-products"></table></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built by <strong>Pathan Abu Hurairah Rahman</strong> from a <a href="https://github.com/abuhurairahkhan1997-wq/Retail-Store-SQL-Portfolio">MySQL practice project</a>, with help from an AI assistant. Charts by Chart.js.</p>
+    <p>Sales revenue is the total of the recorded sale amounts, not profit. The store, suppliers and figures are fictional.</p>
+  </div>
+</footer>
+
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="data/retail_data.js"></script>
+<script src="assets/js/metrics.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
