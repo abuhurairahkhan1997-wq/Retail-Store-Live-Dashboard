@@ -12,6 +12,7 @@
 - Checked for primary and foreign keys in the source script, and recorded that it has none
 - Added 3 calculation tests and 6 browser checks
 - Expanded the README and case study, and added the deployment guide
+- Fixed long chart labels that were cut off on phones (found and fixed with Google Antigravity)
 
 No key figure changed.
 

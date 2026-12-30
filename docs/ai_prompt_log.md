@@ -716,3 +716,4 @@ To be completed by me before submission:
 - [ ] I read the code and can explain `metrics.js`
 - [ ] I tested the published site
 - What I changed or decided myself:
+- I had the dashboard reviewed with Google Antigravity, which found and fixed cut-off chart labels on phones.
