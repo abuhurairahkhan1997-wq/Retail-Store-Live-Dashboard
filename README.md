@@ -2,7 +2,9 @@
 
 An interactive web dashboard of sales, stock and suppliers for a fictional UK retail store. It is built from my MySQL project with HTML, CSS and JavaScript.
 
-**Live dashboard:** https://abuhurairahkhan1997-wq.github.io/Retail-Store-Live-Dashboard/
+**Live dashboard:** https://pathan-retail-dashboard.netlify.app
+
+**Backup link:** https://abuhurairahkhan1997-wq.github.io/Retail-Store-Live-Dashboard/
 
 ![The dashboard on a desktop computer](docs/dashboard_desktop.png)
 
