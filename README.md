@@ -2,7 +2,7 @@
 
 An interactive web dashboard of sales, stock and suppliers for a fictional UK retail store. It is built from my MySQL project with HTML, CSS and JavaScript.
 
-**Live dashboard:** Not published yet
+**Live dashboard:** https://abuhurairahkhan1997-wq.github.io/Retail-Store-Live-Dashboard/
 
 ![The dashboard on a desktop computer](docs/dashboard_desktop.png)
 
@@ -87,6 +87,7 @@ Total revenue is £21,649.47 in the CSV and £21,621.63 in the final database.
 
 - The data is fictional and small, so the findings show the method and not a real market.
 - For sale 51, the amount (£145.50) is not quantity × list price (£113.97). The recorded amount is used.
+- Some different suppliers share a name, such as four called Anchor Distributors Ltd. The dashboard adds the supplier ID to those names, so their sales stay apart.
 - Five products have no supplier. They appear as "No supplier recorded".
 - The SQL script does not declare primary or foreign keys. The IDs were checked instead: all are unique, and every link between tables is valid.
 
@@ -134,7 +135,7 @@ node tests/test_metrics.js
 python tests/browser_test.py
 ```
 
-The browser test needs Playwright for Python. All 13 calculation tests and all 30 browser checks passed on 30 December 2026. What was tested, and what was not, is in the [validation report](docs/validation_report.md).
+The browser test needs Playwright for Python. All 14 calculation tests and all 31 browser checks passed on 30 December 2026. What was tested, and what was not, is in the [validation report](docs/validation_report.md).
 
 ## Limitations
 

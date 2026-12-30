@@ -106,6 +106,9 @@ with sync_playwright() as p:
     check("Every link within the page has a target", len(targets) == 8 and page.evaluate("ids => ids.every(id => document.getElementById(id))", targets), targets)
     check("Every file the page needs was found", not missing, missing)
 
+    names = page.evaluate("[...document.querySelectorAll('#f-supplier option')].map(o => o.textContent)")
+    check("Every name in the supplier list is different", len(names) == 52 and len(set(names)) == 52, len(set(names)))
+
     base = URL.rsplit("/", 1)[0]
     check("Nothing is loaded from another website", all(r.startswith((base, "data:")) for r in requests), requests)
 

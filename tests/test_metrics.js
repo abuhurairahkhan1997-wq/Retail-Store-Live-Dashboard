@@ -89,6 +89,14 @@ test("Figures match the results listed in the original SQL project's README", ()
   assert.deepEqual([units.Birmingham, units.Sheffield, units.Bristol], [53, 29, 29]);
 });
 
+test("Suppliers that share a name are kept apart", () => {
+  const names = [...Metrics.supplierNames(data.suppliers).values()];
+  assert.equal(new Set(names).size, 50);
+  const totals = Object.fromEntries(Metrics.salesBy(sales, "supplier").map((r) => [r.label, r.value]));
+  assert.equal(totals["Anchor Distributors Ltd (ID 42)"], 1347.41);
+  assert.equal(totals["Anchor Distributors Ltd (ID 41)"], 599.83);
+});
+
 test("Months with no sales are shown as zero, also across a new year", () => {
   const months = Metrics.salesByMonth([], "2025-11-05", "2026-02-01");
   assert.deepEqual(months.map((m) => [m.label, m.value]), [["2025-11", 0], ["2025-12", 0], ["2026-01", 0], ["2026-02", 0]]);

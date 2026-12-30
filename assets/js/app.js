@@ -34,9 +34,9 @@
   const unique = (values) => [...new Set(values)].sort((a, b) => a.localeCompare(b));
   addOptions(inputs.city, unique(allSales.map((s) => s.city)).map((c) => [c, c]));
   addOptions(inputs.category, unique(data.products.map((p) => p.Category)).map((c) => [c, c]));
-  addOptions(inputs.supplier, [...data.suppliers]
-    .sort((a, b) => a.Supplier_Name.localeCompare(b.Supplier_Name))
-    .map((s) => [String(s.Supplier_ID), s.Supplier_Name]));
+  addOptions(inputs.supplier, [...Metrics.supplierNames(data.suppliers)]
+    .map(([id, name]) => [String(id), name])
+    .sort((a, b) => a[1].localeCompare(b[1], "en", { numeric: true })));
   addOptions(inputs.supplier, [[Metrics.NO_SUPPLIER, "No supplier recorded"]]);
   for (const box of [inputs.from, inputs.to]) { box.min = firstDate; box.max = lastDate; }
 

@@ -10,11 +10,21 @@
   // Money is added up in whole pence, because decimals such as 0.1 + 0.2 are not exact.
   const toPence = (pounds) => Math.round(pounds * 100);
 
+  /* A name for each supplier. Some different suppliers share a name, so
+     those also show their ID, which keeps their sales apart. */
+  function supplierNames(suppliers) {
+    const uses = new Map();
+    for (const s of suppliers) uses.set(s.Supplier_Name, (uses.get(s.Supplier_Name) || 0) + 1);
+    return new Map(suppliers.map((s) => [s.Supplier_ID,
+      uses.get(s.Supplier_Name) > 1 ? `${s.Supplier_Name} (ID ${s.Supplier_ID})` : s.Supplier_Name]));
+  }
+
   /* Join each sale to its one product and that product's one supplier.
      It starts from the sales, so the join can never create extra rows. */
   function joinSales(data) {
     const products = new Map(data.products.map((p) => [p.Product_ID, p]));
     const suppliers = new Map(data.suppliers.map((s) => [s.Supplier_ID, s]));
+    const names = supplierNames(data.suppliers);
     return data.sales.map((sale) => {
       const product = products.get(sale.Product_ID);
       const supplier = suppliers.get(product.Supplier_ID);
@@ -28,7 +38,7 @@
         product: product.Product_Name,
         category: product.Category,
         supplierId: supplier ? String(supplier.Supplier_ID) : NO_SUPPLIER,
-        supplier: supplier ? supplier.Supplier_Name : "No supplier recorded",
+        supplier: supplier ? names.get(supplier.Supplier_ID) : "No supplier recorded",
       };
     });
   }
@@ -134,7 +144,7 @@
     });
   }
 
-  const api = { NO_SUPPLIER, joinSales, filterSales, filterProducts, kpis, salesBy,
+  const api = { NO_SUPPLIER, supplierNames, joinSales, filterSales, filterProducts, kpis, salesBy,
     salesByMonth, stockByCategory, lowestStock, productTable };
   if (typeof module !== "undefined") module.exports = api;
   else root.Metrics = api;

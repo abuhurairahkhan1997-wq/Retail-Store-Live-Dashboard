@@ -21,6 +21,7 @@
 | Sale 51's amount is not quantity × list price | A checking query | The recorded amount is kept, and the difference is documented |
 | The source script declares no primary or foreign keys. The first validation report did not mention this | Reading the script again for the second brief | Keys were added to a temporary copy, which accepted them. The finding is now in the report |
 | The first version could not answer "which products have low stock?" at a glance | Comparing it with the second brief | A lowest stock chart was added |
+| The supplier chart added together different suppliers that share a name. The first tests missed it, because the MySQL check grouped by name too | Seeing repeated names in the supplier list on the live site | The supplier ID is added to repeated names, the MySQL check was corrected, and a new test covers it |
 | The first version of the export script failed, because MySQL options were in the wrong order | The script stopped with an error | Order corrected and the script run again |
 | A copy of the source SQL script would have repeated the supplier phone numbers | A search for phone numbers before packaging | The script is linked and not copied |
 | Some value labels were cut off at the edge of the charts | Looking at screenshots | More space added, then checked again |
